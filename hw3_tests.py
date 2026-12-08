@@ -1,6 +1,7 @@
 import data
 import build_data
 import unittest
+import hw3
 
 
 # These two values are defined to support testing below. The
@@ -180,19 +181,67 @@ class TestCases(unittest.TestCase):
 
     # Part 1
     # test population_total
+    def test_population_total_empty(self):
+        self.assertEqual(hw3.population_total([]), 0)
+
+    def test_population_total_whole_list(self):
+        self.assertEqual(hw3.population_total(hw3.data), 318857056)
 
     # Part 2
     # test filter_by_state
+    def test_filter_by_state_whole_list(self):
+        self.assertEqual(len(hw3.filter_by_state(hw3.data, "CA")), 58)
+
+    def test_filter_by_state_reduced_list(self):
+        self.assertEqual(len(hw3.filter_by_state(hw3.data, "WA")), 39)
 
     # Part 3
     # test population_by_education
     # test population_by_ethnicity
     # test population_below_poverty_level
 
+    def test_population_by_education(self):
+        self.assertEqual(hw3.population_by_education([hw3.data[225]], "Bachelor's Degree or Higher"), 87911.145)
+
+    def test_population_by_education_2(self):
+        self.assertEqual(hw3.population_by_education([hw3.data[255]], "sigmas"), 0)
+
+    def test_population_by_ethnicity(self):
+        self.assertEqual(hw3.population_by_ethnicity([hw3.data[255]], "sigmas"), 0)
+
+    def test_population_by_ethnicity_2(self):
+        self.assertEqual(hw3.population_by_ethnicity(hw3.data, 'Black Alone'), 42163174.60799995)
+
+    def test_population_below_poverty_level(self):
+        self.assertAlmostEqual(hw3.population_below_poverty_level([hw3.data[225]]), 39908.869)
+
+    def test_population_below_poverty_level_2(self):
+        self.assertEqual(hw3.population_below_poverty_level([]), 0)
+
+    
+
     # Part 4
     # test percent_by_education
     # test percent_by_ethnicity
     # test percent_below_poverty_level
+
+    def test_percent_by_education(self):
+        self.assertAlmostEqual(hw3.percent_by_education([hw3.data[225]], "Bachelor's Degree or Higher"), 31.5)
+
+    def test_percent_by_education_2(self):
+        self.assertEqual(hw3.percent_by_education([], "Bachelor's Degree or Higher"), 0)
+
+    def test_percent_by_ethnicity(self):
+        self.assertAlmostEqual(hw3.percent_by_ethnicity([hw3.data[225]], "Black Alone"), 2.2)
+
+    def test_percent_by_ethnicity_2(self):
+        self.assertEqual(hw3.percent_by_ethnicity([], "Black Alone"), 0)
+
+    def test_percent_below_poverty_level(self):
+        self.assertAlmostEqual(hw3.percent_below_poverty_level([hw3.data[225]]), 14.3)
+
+    def test_percent_below_poverty_level_2(self):
+        self.assertEqual(hw3.percent_below_poverty_level([]), 0)
 
     # Part 5
     # test education_greater_than
@@ -201,6 +250,42 @@ class TestCases(unittest.TestCase):
     # test ethnicity_less_than
     # test below_poverty_level_greater_than
     # test below_poverty_level_less_than
+
+    def test_education_greater_than(self):
+        self.assertEqual(hw3.education_greater_than([hw3.data[225]], "Bachelor's Degree or Higher", 30), [hw3.data[225]])
+
+    def test_education_greater_than_2(self):
+        self.assertEqual(hw3.education_greater_than([hw3.data[225]], "Bachelor's Degree or Higher", 31.5), [])
+
+    def test_education_less_than(self):
+        self.assertEqual(hw3.education_less_than([hw3.data[225]], "Bachelor's Degree or Higher", 40), [hw3.data[225]])
+
+    def test_education_less_than_2(self):
+        self.assertEqual(hw3.education_less_than([hw3.data[225]], "Bachelor's Degree or Higher", 31.5), [])
+
+    def test_ethnicity_greater_than(self):
+        self.assertEqual(hw3.ethnicity_greater_than([hw3.data[225]], "Black Alone", 2), [hw3.data[225]])
+
+    def test_ethnicity_greater_than_2(self):
+        self.assertEqual(hw3.ethnicity_greater_than([hw3.data[225]], "Black Alone", 2.2), [])
+
+    def test_ethnicity_less_than(self):
+        self.assertEqual(hw3.ethnicity_less_than([hw3.data[225]], "Black Alone", 5), [hw3.data[225]])
+
+    def test_ethnicity_less_than_2(self):
+        self.assertEqual(hw3.ethnicity_less_than([hw3.data[225]], "Black Alone", 2.2), [])
+
+    def test_below_poverty_level_greater_than(self):
+        self.assertEqual(hw3.below_poverty_level_greater_than([hw3.data[225]], 10), [hw3.data[225]])
+
+    def test_below_poverty_level_greater_than_2(self):
+        self.assertEqual(hw3.below_poverty_level_greater_than([hw3.data[225]], 14.3), [])
+
+    def test_below_poverty_level_less_than(self):
+        self.assertEqual(hw3.below_poverty_level_less_than([hw3.data[225]], 20), [hw3.data[225]])
+
+    def test_below_poverty_level_less_than_2(self):
+        self.assertEqual(hw3.below_poverty_level_less_than([hw3.data[225]], 14.3), [])
 
 
 
